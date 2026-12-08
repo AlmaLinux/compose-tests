@@ -1,0 +1,6 @@
+summary: modularity metadata checks
+description: |
+    Static checks of the modular metadata (modules.yaml) of every enabled
+    repository against the packages the repository carries.
+test: ./test.sh
+framework: beakerlib
