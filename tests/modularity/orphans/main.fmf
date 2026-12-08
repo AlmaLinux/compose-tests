@@ -1,0 +1,19 @@
+summary: modular RPMs match their repository modulemd
+description: |
+    Every enabled repository is checked on its own, as dnf downloaded it:
+
+    - orphan: an RPM built in a module (".module_el" in its release) that no
+      modulemd document of the repository lists in artifacts. dnf takes such
+      an RPM for a non-modular one, picks it when its EVR is the highest and
+      then fails the whole transaction with "No available modular metadata
+      for modular package" (forums.almalinux.org/t/8341: galera on 9);
+    - missing: an artifact of a modulemd document of the repository that the
+      repository does not carry (sources and debuginfo/debugsource aside);
+    - hash: an artifact whose release names the context of another module.
+      The "+<build>+<hash>" suffix of a module build's release is the first
+      8 hex digits of sha1("<name>.<stream>.<version>.<context>"); a hash
+      that names no modulemd document of the repository is only counted, as
+      modules reuse builds of versions the repository no longer keeps.
+
+    Known problems are listed in exceptions.txt, see there.
+duration: 10m
