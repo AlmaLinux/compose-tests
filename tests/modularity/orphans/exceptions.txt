@@ -27,6 +27,40 @@
 8 orphan *.module_el8.10.0+4156+92f0ae2f.*   # go-toolset, go-toolset:rhel8:8100020260408072059
 8 orphan *.module_el8.10.0+4235+0924958e.*   # jackson, fasterxml-oss-parent, pki-deps:10.6:8100020260722102709
 
+# The same, on architectures other than x86_64 only (x86_64 lists these RPMs).
+# rust-toolset:rhel8 on aarch64, ppc64le, s390x: the noarch wasm32 standard
+# libraries, which the modulemd documents of these architectures do not list.
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+3911+d6cc9007.noarch   # rust-toolset:rhel8:8100020241106043353
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+3950+22744a42.noarch   # rust-toolset:rhel8:8100020250128091350
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+3993+adf09561.noarch   # rust-toolset:rhel8:8100020250515055450
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+4067+900203de.noarch   # rust-toolset:rhel8:8100020251117112136
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+4174+2838000a.noarch   # rust-toolset:rhel8:8100020260514122940
+8 orphan rust-std-static-wasm32-*.module_el8.10.0+4362+2b8bdec4.noarch   # rust-toolset:rhel8:8100020261112060124
+# container-tools:rhel8
+8 orphan slirp4netns-*.module_el8.10.0+4068+0e21408f.*   # aarch64, container-tools:rhel8:8100020251118072738
+8 orphan *.module_el8.10.0+4082+f7f0c95e.*               # s390x: the whole build, container-tools:rhel8:8100020251218090315
+# ruby:2.5, the 8.5 build that x86_64 and aarch64 list, ppc64le does not
+8 orphan rubygem-*.module_el8.5.0+2625+ec418553.noarch   # ppc64le, context named nowhere
+
 # AlmaLinux 8, December 2026: artifacts the repository does not carry.
-8 missing v8-14.6-devel-3:14.6.202.34-1.26.12.1.1.module_el8.10.0+4394+94ef1078.x86_64   # AppStream
-8 missing javapackages-filesystem-0:5.3.0-2.module_el8.0.0+6004+2fc32706.noarch           # PowerTools
+8 missing v8-14.6-devel-3:14.6.202.34-1.26.12.1.1.module_el8.10.0+4394+94ef1078.*   # AppStream, nodejs:26, all architectures
+8 missing javapackages-filesystem-0:5.3.0-2.module_el8.0.0+6004+2fc32706.noarch       # PowerTools, x86_64
+
+# AppStream on aarch64, ppc64le, s390x: noarch artifacts of reused builds that
+# the modulemd documents of these architectures list and the repository does
+# not carry (x86_64 does).
+# virt:rhel
+8 missing sgabios-bin-1:0.20170427git-3.module_el8.6.0+2880+7d9e3703.noarch            # aarch64, ppc64le, s390x
+8 missing libnbd-bash-completion-0:1.6.0-5.module_el8.6.0+2880+7d9e3703.noarch         # s390x
+8 missing libnbd-bash-completion-0:1.6.0-5.module_el8.6.0+3161+a07c0ea5.noarch         # aarch64, ppc64le
+8 missing seabios-bin-0:1.16.0-4.module_el8.9.0+3659+9c8643f3.noarch                   # aarch64, s390x
+8 missing seavgabios-bin-0:1.16.0-4.module_el8.9.0+3659+9c8643f3.noarch                # aarch64, s390x
+8 missing virt-v2v-bash-completion-1:1.42.0-22.module_el8.9.0+3659+9c8643f3.noarch     # aarch64, ppc64le, s390x
+8 missing virt-v2v-man-pages-ja-1:1.42.0-22.module_el8.9.0+3659+9c8643f3.noarch        # aarch64, ppc64le, s390x
+8 missing virt-v2v-man-pages-uk-1:1.42.0-22.module_el8.9.0+3659+9c8643f3.noarch        # aarch64, ppc64le, s390x
+8 missing SLOF-0:20210217-2.module_el8.10.0+3768+dfd76e10.noarch                       # aarch64, s390x
+# idm:DL1
+8 missing custodia-0:0.6.0-3.module_el8.6.0+2881+2f24dc92.noarch            # s390x
+8 missing python3-custodia-0:0.6.0-3.module_el8.6.0+2881+2f24dc92.noarch    # s390x
+8 missing python3-qrcode-0:5.1-12.module_el8.6.0+2881+2f24dc92.noarch       # s390x
+8 missing python3-qrcode-core-0:5.1-12.module_el8.6.0+2881+2f24dc92.noarch  # s390x
