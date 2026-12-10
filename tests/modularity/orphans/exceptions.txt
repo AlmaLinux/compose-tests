@@ -26,6 +26,7 @@
 8 orphan *.module_el8.10.0+4054+7841f3e4.*   # jackson-modules-base, pki-deps:10.6:8100020251007091034
 8 orphan *.module_el8.10.0+4156+92f0ae2f.*   # go-toolset, go-toolset:rhel8:8100020260408072059
 8 orphan *.module_el8.10.0+4235+0924958e.*   # jackson, fasterxml-oss-parent, pki-deps:10.6:8100020260722102709
+8 orphan nodejs-*.module_el8.3.0+2023+d2377ea3.noarch   # x86_64 nodemon, packaging: dropped from artifacts of nodejs:10:8030020210310142059 on 2026-12-09, the RPMs stayed
 
 # The same, on architectures other than x86_64 only (x86_64 lists these RPMs).
 # rust-toolset:rhel8 on aarch64, ppc64le, s390x: the noarch wasm32 standard
