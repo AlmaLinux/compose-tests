@@ -12,8 +12,15 @@ fi
 
 if [[ "$centos_ver" -eq 8 && "$arch" = "x86_64" ]] ; then
     t_InstallPackage kmod-redhat-oracleasm
-    for i in $(rpm -ql kmod-redhat-oracleasm | grep "*.ko"); do
-        modinfo $i | grep $kmod_sb_key
+    MODULES=$(rpm -ql kmod-redhat-oracleasm | grep '\.ko\(\.xz\)\?$')
+    if [ -z "$MODULES" ]; then
+        t_Log "kmod-redhat-oracleasm ships no kernel modules"
+        t_CheckExitStatus 1
+    fi
+    for i in $MODULES; do
+        t_Log "Checking the signature of $i"
+        modinfo $i | grep -E '^(signer|sig_key|sig_hashalgo):'
+        [ "$(modinfo -F sig_key $i)" = "$kmod_sb_key" ]
         t_CheckExitStatus $?
     done
 else
