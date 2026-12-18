@@ -1,9 +1,12 @@
-summary: perl module streams resolve against every perl stream
+summary: perl module streams resolve against every supported perl stream
 description:
-    The perl module family is built once per perl stream, one context each.
-    All contexts of a build batch must share a single modulemd version; when
-    they do not, dnf cannot resolve the contexts built for the other streams --
-    it prints a "Modular dependency problems" block on every transaction while
-    still exiting 0, and 'dnf module enable' fails outright.
+    The perl module family is built once per supported perl stream, one
+    context each. All contexts of a build batch must share a single modulemd
+    version; when they do not, or a supported stream lacks its context, dnf
+    cannot resolve the module next to that perl stream -- it prints a "Modular
+    dependency problems" block on every transaction while still exiting 0, and
+    'dnf module enable' fails outright. Retired perl streams (5.24 and 5.30 on
+    EL8) get no contexts in new batches, on RHEL as well, so they are only
+    reported, not checked.
 duration: 15m
 test: ./test.sh
