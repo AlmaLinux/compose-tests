@@ -390,7 +390,7 @@ jobs:
       # Informational for this job, so it never fails it.
       if: inputs.pulp_repository
       continue-on-error: true
-      timeout-minutes: 5
+      timeout-minutes: 15
       run: |
         # Repositories the VM gets besides Pulp change what is tested, so
         # they are recorded in the state too.
@@ -747,7 +747,7 @@ jobs:
       # the same way, since the state could not be confirmed.
       if: always() && env.compose_state != ''
       continue-on-error: true
-      timeout-minutes: 5
+      timeout-minutes: 15
       run: |
         if ! state=$(python3 ci/compose_state.py pulp --version '${{ inputs.version_major }}' \
             --arch '${{ env.basearch }}' --sources "${compose_sources}"); then

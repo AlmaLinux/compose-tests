@@ -24,11 +24,14 @@ import argparse
 import bz2
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import lzma
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import xml.parsers.expat
@@ -80,7 +83,11 @@ GATED = {
 }
 
 REPO_NS = '{http://linux.duke.edu/metadata/repo}'
-TIMEOUT = 300
+TIMEOUT = 120
+# Pauses in seconds before the repeated http(s) reads: Pulp behind its gateway
+# answers 5xx or drops the connection now and then. 4 attempts of up to TIMEOUT
+# each with these pauses take under 10 minutes, see timeout-minutes in CI.
+RETRY_PAUSES = (10, 30, 60)
 SOURCES_RE = re.compile(r'^pulp(\+[a-z]+)*$')
 
 with open(__file__, 'rb') as _self:
@@ -95,8 +102,21 @@ def digest(lines):
 def _read(base, rel):
     """Read base + rel, where base is an http(s) URL or a local directory ending with '/'."""
     if base.startswith(('http://', 'https://')):
-        with urllib.request.urlopen(base + rel, timeout=TIMEOUT) as resp:
-            return resp.read()
+        url = base + rel
+        for pause in RETRY_PAUSES + (None,):
+            try:
+                with urllib.request.urlopen(url, timeout=TIMEOUT) as resp:
+                    return resp.read()
+            except (OSError, http.client.HTTPException) as e:
+                # A 4xx is a real error; 5xx, timeouts and broken connections may pass.
+                if isinstance(e, urllib.error.HTTPError) and e.code < 500:
+                    raise
+                if pause is None:
+                    if isinstance(e, http.client.HTTPException):
+                        raise OSError(f'{url}: {e!r}') from e
+                    raise
+                print(f'compose_state: {url}: {e!r}, retrying in {pause}s', file=sys.stderr)
+                time.sleep(pause)
     with open(base + rel, 'rb') as f:
         return f.read()
 
