@@ -3,10 +3,14 @@
 
 t_Log "Running $0 - Checking chpasswd"
 
-chpasswd -e <<EOF
-shadowuser:maryhadalittlelamb
-EOF
+# chpasswd -e expects an already encrypted password. shadow-utils >= 4.19
+# rejects anything that is not a valid crypt hash ("invalid password hash"),
+# so pass a real SHA-512 hash of 'maryhadalittlelamb', generated with
+# openssl passwd -6 -salt shadowutilstest maryhadalittlelamb
+hash='$6$shadowutilstest$p8iy9yABKNZcw4GoEoJ/VOC.cn9nByRpuQsUV0O64KcsZ72bt3WIP5l5wO5saMKnmluiAZKw.ydYcR3vTFAT20'
+
+echo "shadowuser:${hash}" | chpasswd -e
 t_CheckExitStatus $?
 echo "Check /etc/shadow updated"
-grep -q "maryhadalittlelamb" /etc/shadow
+grep -qF "shadowuser:${hash}:" /etc/shadow
 t_CheckExitStatus $?
